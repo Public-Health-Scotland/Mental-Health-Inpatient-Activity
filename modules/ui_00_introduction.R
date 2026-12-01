@@ -15,8 +15,8 @@ tabPanel(
   # Each tab title is a hyperlink, linking to its respective tab.
   p("This data explorer allows you to visualise mental health inpatient and day case 
     data from Public Health Scotland's (PHS)",
-    tags$a("Mental Health Inpatient Activity 2025 publication",
-           href = "https://publichealthscotland.scot/publications/mental-health-inpatient-activity/mental-health-inpatient-activity-16-december-2025/",
+    tags$a("Mental Health Inpatient Activity 2026 publication",
+           href = "https://publichealthscotland.scot/publications/mental-health-inpatient-activity/mental-health-inpatient-activity-15-december-2026/",
            target = "_blank"),
     "in a variety of ways. Within each of the following seven sections, there 
     are filters that let you select the data you are interested in:"),
@@ -126,14 +126,7 @@ tabPanel(
         href = "https://publichealthscotland.scot/resources-and-tools/health-intelligence-and-data-management/data-management-in-secondary-care-hospital-activity/scottish-morbidity-records-smr/completeness/",
         target = "_blank"),
       " webpage, which contains an Excel file with completeness estimates 
-        for all SMR datasets. For this release, data for the State Hospital (SMR04) 
-        was unavailable for the years 2023/24 and 2024/25 due to issues with their systems. 
-        A judgement has been made to 
-        proceed with the publication as the lower data completeness for
-        this health board has only a very minor effect on the overall data
-        quality for this release and is very unlikely to affect the patterns
-        of activity seen or conclusions drawn at a national level. Data 
-        presented for the years 2023/24 and 2024/25 are 99% and 98% complete overall, well above 
+        for all SMR datasets. Data presented for the year 2024/25 are 98% complete overall, well above 
         the 90% PHS standard for recording of data."
     )),
   tags$ul(
@@ -142,11 +135,11 @@ tabPanel(
       tags$a("National Records of Scotland",
              href = "https://www.nrscotland.gov.uk/",
              target = "_blank"),
-      " had not yet released mid-year population estimates for 2023 or 2024 due 
-      to staffing issues at the time of this publication. As a result, 2022 
-      population data was used to calculate 2023 and 2024 rates data. Future 
+      " had not yet released mid-year datazone population estimates for 2025 
+      at the time of this publication. As a result, 2024 population data was 
+      used to calculate 2025 rates data in the deprivation analysis. Future 
       publications will therefore provide a more accurate representation of 
-      crude rate data for the 2023/24 and 2024/25 financial years."
+      this data for the 2025/26 financial year."
     )),
   tags$ul(
     tags$li(
