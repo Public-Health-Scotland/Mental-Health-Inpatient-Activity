@@ -1,4 +1,4 @@
-##* Readmissions server ----    
+#* Readmissions server ----    
 
 # This tab will have two charts: one bar chart and one line chart.
 # They both utilise the same dataset.
@@ -13,6 +13,8 @@
 
 # Filter the dataset according to the user's selections in the filters...
 # SELECT FINANCIAL YEAR and SELECT MEASURE.
+
+# Reactice chart data ----
 readm_bar_chart_subset <- reactive({
   readmissions %>% 
     filter(fyear %in% input$readmissions_financial_year 
@@ -43,37 +45,37 @@ output$readm_bar_chart <- renderPlotly({
   
   plot_ly(data = readm_bar_chart_subset(),
           
-          # Choose your x (treatment_location), y (value), and grouping (treatment_location)...
-          # variables.
+          # Define axis variables
           x = ~treatment_location, 
           y = ~value,
           # Set bar colours, with the Scotland bar as a distinct colour
           marker = list(
             color = ifelse(
               readm_bar_chart_subset()$treatment_location == "Scotland",
-              "#004785",
-              "#4CBEED"
+              "#004785", "#4CBEED"
             )
           ),
-          hovertext = tooltip_readm_bar_chart, hoverinfo = "text",
+          hovertext = tooltip_readm_bar_chart, 
+          hoverinfo = "text",
           
-          # Choose your chart type, in this case a bar chart, and set the...
-          # width and height of the chart.
-          type = 'bar', width = 1000, height = 600) %>%
+          type = 'bar', 
+          width = 1000, 
+          height = 600) %>%
     
-    # Write the title of the graph, which will be dynamic, i.e., it will...
-    # change according to the user's selections in the filters.
-    layout(title = paste0("<b>",
-                          input$readmissions_measure_type,
-                          "<br>",
-                          "for psychiatric specialties in ",
-                          input$readmissions_financial_year,
-                          ", ",
-                          "by location of treatment",
-                          "</b>"),
-           separators = ".",
-           
-           yaxis = list(
+    layout(
+      ## Dynamic graph title----
+      title = paste0("<b>",
+                     input$readmissions_measure_type,
+                     "<br>",
+                     "for psychiatric specialties in ",
+                     input$readmissions_financial_year,
+                     ", ",
+                     "by location of treatment",
+                     "</b>"),
+      separators = ".",
+      
+      ## Y axis ----
+      yaxis = list(
              
              # We need to fix the range of the y axis, as R refuses to set...
              # the lower end of this axis to zero.
@@ -82,8 +84,9 @@ output$readm_bar_chart <- renderPlotly({
              # number visualised in the graph + 10% of this number.
              exponentformat = "none",
              separatethousands = TRUE,
-             range = c(0, max(readm_bar_chart_subset()$value, na.rm = TRUE) 
-                       * 110 / 100),
+             range = c(0, 
+                       max(readm_bar_chart_subset()$value, na.rm = TRUE) * 1.1
+                       ),
              
              # The y axis title is dynamic, i.e., it changes...
              # according to the user's selection in the SELECT MEASURE filter.
@@ -92,16 +95,22 @@ output$readm_bar_chart <- renderPlotly({
              # length of the axis.
              # Also, wrap the title in blank spaces so it...
              # doesn't cover the tick labels.
-             title = paste0(c(
-               rep("&nbsp;", 20),
-               if(input$readmissions_measure_type == 
-                  "Readmissions within 28 days (%)")
-               {print(c("Readmissions within 28 days (%)"))}
-               else{print(c("Readmissions within 133 days (%)"))},
-               rep("&nbsp;", 20),
-               rep("\n&nbsp;", 3)
+             title = list(
+               text = input$readmissions_measure_type,
+               standoff = 25
              ),
-             collapse = ""),
+             automargin = TRUE,
+               
+             #   paste0(c(
+             #   rep("&nbsp;", 20),
+             #   if(input$readmissions_measure_type == 
+             #      "Readmissions within 28 days (%)")
+             #   {print(c("Readmissions within 28 days (%)"))}
+             #   else{print(c("Readmissions within 133 days (%)"))},
+             #   rep("&nbsp;", 20),
+             #   rep("\n&nbsp;", 3)
+             # ),
+             # collapse = ""),
              showline = TRUE, 
              ticks = "outside"
              
