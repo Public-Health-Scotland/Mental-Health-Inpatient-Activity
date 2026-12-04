@@ -6,9 +6,9 @@ output$LD_measure_output <- renderUI({
     "LD_measure_input",
     label = "Select measure",  
     choices = LD_measures,
-    multiple = TRUE,
+    # multiple = TRUE,
     width = '100%',
-    options = list("max-options" = 3, `selected-text-format` = "count > 1"),
+    # options = list("max-options" = 3, `selected-text-format` = "count > 1"),
     selected = "Discharges")
 })
 
@@ -109,12 +109,15 @@ output$LD_plot <- renderPlotly({
       layout(title = 
                paste0(
                  "<b>", 
-                 "Learning Disabilities", 
+                 input$LD_measure_input, 
+                 if_else(input$LD_measure_input == "Discharges",
+                         " from ", " in "),
+                 "Learning Disability specialty,", 
                  "<br>",
                  first(as.vector(LD_new()$fyear)), 
                  " - ", 
                  last(as.vector(LD_new()$fyear)),
-                 ", by financial year",
+                 # ", by financial year",
                  "<br>",
                  "</b>"
                ),
@@ -125,12 +128,14 @@ output$LD_plot <- renderPlotly({
              yaxis = list(
                # Wrap the y axis title in spaces so it doesn't cover the...
                # tick labels.
-               title = "Number",
-                 
-                 # paste0(c(rep("&nbsp;", 20),
-                 #                "Number", 
-                 #                rep("&nbsp;", 20),
-                 #                rep("\n&nbsp;", 3))),
+               title = paste0(
+                 c(rep("&nbsp;", 20),
+                                "Number of ",
+                                tolower(input$LD_measure_input),
+                   #              "<br>",
+                   # "<br>",
+                 rep("&nbsp;", 20),
+                 rep("\n&nbsp;", 3))),
                # list(font = list(size = 13)),
                exponentformat = "none",
                separatethousands = TRUE,
