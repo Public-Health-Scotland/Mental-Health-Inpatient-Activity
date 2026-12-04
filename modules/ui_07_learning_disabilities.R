@@ -18,16 +18,16 @@ tabPanel(
     analysis are extracted from Scottish Morbidity Record 04 (SMR04) and 
     filtered to the Learning Disability Specialty - G5."),
   
-  # Learning Disabilities Excel workbook download
-  p(tags$ul(
-    tags$li("Further breakdowns of data for the Learning Disability specialty are
-           available for download here:",
-           br(),
-           icon("database"),
-           downloadLink(outputId = "LD_supplement",
-                        label = "Download additional Learning Disability data breakdowns.")
-          ))),
-  
+  # # Learning Disabilities Excel workbook download
+  # p(tags$ul(
+  #   tags$li("Further breakdowns of data for the Learning Disability specialty are
+  #          available for download here:",
+  #          br(),
+  #          icon("database"),
+  #          downloadLink(outputId = "LD_supplement",
+  #                       label = "Download additional Learning Disability data breakdowns.")
+  #         ))),
+  # 
   p(HTML("It should be noted that an increasing amount of care for Learning 
          Disabilities takes place in the community, for example through 
          specialist community teams and general practice.")),
@@ -79,8 +79,7 @@ tabPanel(
   p(br(),
     tags$b("Notes:"),
     br(),
-    tags$b(
-      tags$li("1. Unlike other analyses in this release, statistical disclosure control 
+    tags$b("1. Unlike other analyses in this release, statistical disclosure control 
            has not been applied to this analysis as resultant data is non disclosive.")
       # ,
       # tags$li("2. Further breakdowns of data for the Learning Disability specialty are
@@ -88,7 +87,7 @@ tabPanel(
       #      downloadLink(outputId = "LD_supplement",
       #                   label = "Download additional Learning Disability data breakdowns."), 
       #      icon("database")),
-    )),
+    ),
             
   p(""),
   wellPanel(tags$style(".well { background-color: #FFFFFF; 

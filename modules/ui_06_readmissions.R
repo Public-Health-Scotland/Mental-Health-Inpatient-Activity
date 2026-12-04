@@ -13,8 +13,11 @@ tabPanel(
   # Provide a description for the tab.
   p("This section presents percentage readmissions within 28 and 133 
     days after discharge.", 
-    tags$b("Please note that the methodology for this analysis was updated 
-  in the previous release.")),
+    br()),
+
+  p(tags$b("Please note that the methodology for this analysis has been updated 
+  compared to previous releases.")),
+  
   p(tags$ul(
       tags$li("In prior publications data was calculated for the most 
   recent financial year only and appended to previously published data 
@@ -86,9 +89,9 @@ tabPanel(
     ),
     br(), 
     tags$b(
-      "2. Only readmissions in the following psychiatric specialties are 
-          included in this page: G1 - General Psychiatry and G4 – Psychiatry of 
-          Old Age."
+      "2. Stays in specialty G5 - Learning Disability are not included in this analysis.
+      Stays in this specialty are overwhelmingly for respite care, with high readmission
+      rates as a result of care agreements rather than hospital treatment."
     )),
   p(""),
   wellPanel(tags$style(".well { background-color: #FFFFFF; 

@@ -126,7 +126,7 @@ tabPanel(
         href = "https://publichealthscotland.scot/resources-and-tools/health-intelligence-and-data-management/data-management-in-secondary-care-hospital-activity/scottish-morbidity-records-smr/completeness/",
         target = "_blank"),
       " webpage, which contains an Excel file with completeness estimates 
-        for all SMR datasets. Data presented for the year 2024/25 are 98% complete overall, well above 
+        for all SMR datasets. Data presented for the year 2025/26 are 98% complete overall, well above 
         the 90% PHS standard for recording of data."
     )),
   tags$ul(
