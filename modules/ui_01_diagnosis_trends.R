@@ -62,10 +62,15 @@ tabPanel(
     br(),
     tags$b("1. Statistical disclosure control has been applied to protect 
                patient confidentiality by rounding values to the nearest 5. 
-               Rates were calculated using the rounded values and are displayed
-               to 2 decimal places. As a result, the figures presented here 
-               may not be additive and may differ from previous 
-               sources of information."),
+               As a result, the figures presented here may not be additive 
+               and may differ from previous sources of information."),
+    br(),
+    tags$b("- Rates were calculated using the rounded values and are displayed
+               to 2 decimal places."),
+    br(),
+    tags$b("- Percentages were calculated using the rounded values and are displayed
+               to 1 decimal place."),
+    br(),
     br(),
     tags$b("2. When viewing data for psychiatric specialties in the 'Trends in 
                diagnoses' page, please keep in mind that only people with a primary diagnosis 
