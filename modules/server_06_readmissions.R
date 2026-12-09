@@ -76,65 +76,37 @@ output$readm_bar_chart <- renderPlotly({
       
       ## Y axis ----
       yaxis = list(
-             
-             # We need to fix the range of the y axis, as R refuses to set...
-             # the lower end of this axis to zero.
-             # The following "range" command fixes the lower end to...
-             # zero, and calculates the upper end as the maximum...
-             # number visualised in the graph + 10% of this number.
              exponentformat = "none",
              separatethousands = TRUE,
-             range = c(0, 
-                       max(readm_bar_chart_subset()$value, na.rm = TRUE) * 1.1
-                       ),
-             
-             # The y axis title is dynamic, i.e., it changes...
-             # according to the user's selection in the SELECT MEASURE filter.
-             # However, we need to shorten the title, as it...
-             # is too long to display normally, i.e., it doesn't fit the...
-             # length of the axis.
-             # Also, wrap the title in blank spaces so it...
-             # doesn't cover the tick labels.
+             # Fix range of y axis to 0 at lower end and calc upper end to be 10% greater than max number
+             range = c(0, max(readm_bar_chart_subset()$value, na.rm = TRUE) * 1.1),
+             # Reactive y axis title based on user selection in measure dropdown
              title = list(
                text = input$readmissions_measure_type,
+               # Define space between axis labels and axis title
                standoff = 25
              ),
              automargin = TRUE,
-               
-             #   paste0(c(
-             #   rep("&nbsp;", 20),
-             #   if(input$readmissions_measure_type == 
-             #      "Readmissions within 28 days (%)")
-             #   {print(c("Readmissions within 28 days (%)"))}
-             #   else{print(c("Readmissions within 133 days (%)"))},
-             #   rep("&nbsp;", 20),
-             #   rep("\n&nbsp;", 3)
-             # ),
-             # collapse = ""),
              showline = TRUE, 
              ticks = "outside"
-             
            ),
            
-           # Create a title for the x axis.
-           # But wrap it in spaces, so it doesn't cover the...
-           # axis tick marks and tick labels.
-           # Also, set the tick angle to -25 degrees, otherwise the HB names...
-           # (i.e., the tick labels) will overlap with each other.
-           xaxis = list(tickangle = -25, 
-                        title = list(font = list(size = 13)), paste0(c(rep("&nbsp;", 20),
-                                                                       "<br>",
-                                                                       "<br>",
-                                                                       "Location of treatment",
-                                                                       rep("&nbsp;", 20),
-                                                                       rep("\n&nbsp;", 3)),
-                                                                     collapse = ""),
-                        showline = TRUE, 
-                        ticks = "outside"), 
-           
-           # Set the graph margins and font sizes.
-           margin = list(l = 100, r = 10, b = 200, t = 70),
-           font = list(size = 13),
+      ## X axis ----
+      xaxis = list(
+             # Tick angle prevents HB names overlapping each other
+             tickangle = -25,
+             title = list(
+               # font = list(size = 13),
+               text = "Location of treatment",
+               standoff = 10
+               ),
+             automargin = TRUE,
+             showline = TRUE, 
+             ticks = "outside"),
+      
+      # Set the graph margins and font sizes.
+      margin = list(l = 100, r = 10, b = 200, t = 70),
+      font = list(size = 13),
            
            
            # No legend is needed to understand this graph, so remove it.
