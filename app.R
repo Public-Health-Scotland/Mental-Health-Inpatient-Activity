@@ -2,7 +2,7 @@
 # Update Author: Alex Bruce
 # Modified: Nov 2026
 # Type: Data visualisation
-# Comfirmed working on: R 4.5.1
+# Comfirmed working on: R 4.6.1
 #
 # Major rework: May 2024
 # Author: Alex Bruce
