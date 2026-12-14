@@ -1,4 +1,4 @@
-#* Readmissions server ----    
+#* Readmissions server   
 
 # This tab will have two charts: one bar chart and one line chart.
 # They both utilise the same dataset.
@@ -9,21 +9,22 @@
 # Both graphs allow the user to compare the HB percentage against the...
 # Scotland percentage.
 
-# Bar chart:
+# [ Graph 1 - Health Board bar chart ] ----
 
 # Filter the dataset according to the user's selections in the filters...
 # SELECT FINANCIAL YEAR and SELECT MEASURE.
 
-# Reactice chart data ----
+## Reactive chart data ----
 readm_bar_chart_subset <- reactive({
   readmissions %>% 
     filter(fyear %in% input$readmissions_financial_year 
            & measure %in% input$readmissions_measure_type)
 })
 
-# Start creating the bar chart.
+## Bar chart creation ----
 output$readm_bar_chart <- renderPlotly({
   
+  ### Tooltip hover text ----
   # Create the tooltip, i.e., insert the text that the users see when...
   # they hover their mouse over a bar in the chart.
   # E.g.:
@@ -43,6 +44,7 @@ output$readm_bar_chart <- renderPlotly({
                                     input$readmissions_measure_type, ": ",
                                     readm_bar_chart_subset()$value)
   
+  ### Bar chart aesthetics and functionality ----
   plot_ly(data = readm_bar_chart_subset(),
           
           # Define axis variables
@@ -63,7 +65,7 @@ output$readm_bar_chart <- renderPlotly({
           height = 600) %>%
     
     layout(
-      ## Dynamic graph title----
+      #### Dynamic graph title----
       title = paste0("<b>",
                      input$readmissions_measure_type,
                      "<br>",
@@ -74,7 +76,7 @@ output$readm_bar_chart <- renderPlotly({
                      "</b>"),
       separators = ".",
       
-      ## Y axis ----
+      #### Y axis ----
       yaxis = list(
              exponentformat = "none",
              separatethousands = TRUE,
@@ -84,21 +86,21 @@ output$readm_bar_chart <- renderPlotly({
              title = list(
                text = input$readmissions_measure_type,
                # Define space between axis labels and axis title
-               standoff = 25
+               standoff = 15
              ),
              automargin = TRUE,
              showline = TRUE, 
              ticks = "outside"
            ),
            
-      ## X axis ----
+      #### X axis ----
       xaxis = list(
              # Tick angle prevents HB names overlapping each other
              tickangle = -25,
              title = list(
                # font = list(size = 13),
                text = "Location of treatment",
-               standoff = 10
+               standoff = 15
                ),
              automargin = TRUE,
              showline = TRUE, 
@@ -121,8 +123,9 @@ output$readm_bar_chart <- renderPlotly({
                                          'hoverClosestCartesian'), 
            displaylogo = F, editable = F)
   
-})
+}) # End of bar chart creation
 
+## Table under graph 1 data ----
 # This subset "feeds" the table that appears under the bar chart.
 # Select the columns you need for the table and use arrange() to sort the...
 # data however you like (optional).
@@ -134,7 +137,7 @@ first_table_readm <- reactive({
     arrange(fyear, treatment_location)
 })
 
-# Create the actual table using the subset above.
+## Create table ----
 output$first_readm_table <- renderDataTable({
   datatable(first_table_readm(), 
             style = 'bootstrap', 
@@ -146,6 +149,7 @@ output$first_readm_table <- renderDataTable({
                          input$readmissions_measure_type))
 })
 
+## Data download button ----
 # Finally, insert a download button for downloading the table as a .csv file.
 output$first_download_readmissions <- downloadHandler(
   filename = 'readmission_data_chart_one.csv',
@@ -160,24 +164,24 @@ output$first_download_readmissions <- downloadHandler(
   }
 )
 
-# We continue with the second graph, i.e., the line chart:
+# [ Graph 2 - Single HB timeline] ----
 
-# Filter the readmissions basefile according to the user's selections in the...
-# filters for location of treatment and measure type.
-# Don't forget to drop the unused levels in your factors. This is essential...
-# because, in the graph, we will be matching colours to factor levels.
+
+## Reactive chart data ----
+
+# Filter the readmissions basefile according to the user's selections
 readm_line_chart_subset <- reactive({
   readmissions %>% 
     filter(treatment_location %in% input$readmissions_location 
            & measure %in% input$readmissions_measure_type_two) %>%
+    # Drop unused levels from factos. Will be matching colours to factor levels
     droplevels
 })
 
-# Create the line chart.
+## Line chart creation ----
 output$readm_line_chart <- renderPlotly({
-  
-  # Create the tooltip, i.e., insert the information that the users see when...
-  # they hover their mouse over a dot in the line chart.
+
+  ### Tooltip hover text ----
   # E.g.:
   # "Treatment specialty: Psychiatric"
   # "Financial year: 2019/2020"
@@ -195,21 +199,21 @@ output$readm_line_chart <- renderPlotly({
                                      input$readmissions_measure_type_two, ": ",
                                      readm_line_chart_subset()$value)
   
+  ### Line chart aesthetics and functionality ----
   plot_ly(data = readm_line_chart_subset(),
           
-          # Choose your x, y, and grouping variables.
-          x = ~fyear, y = ~value, color = ~treatment_location, 
+          # Define axis variables
+          x = ~fyear, 
+          y = ~value,
           
-          # Assign a colour to each location of treatment.
-          # The user can select a maximum of four health boards, so we...
-          # need four colours.
-          # We will only be using two colours, but we can make the lines...
-          # distinguishable in other ways, i.e., with symbols and different...
-          # line types (see below).
-          # Both colours here are shades of blue, for accessibility...
-          # purposes.
+          # Define line colours based on location of treatment
+          color = ~treatment_location, 
+          # Both colours here are shades of blue for accessibility purposes.
           colors = c("#4CBEED", "#004785", "#4CBEED", "#004785"),
-          text = tooltip_readm_line_chart, hoverinfo = "text",
+          
+          # Tooltip text input
+          text = tooltip_readm_line_chart,
+          hoverinfo = "text",
           
           # Specify the type of chart you want, in this case a scatter plot,...
           # and set the mode to 'lines+markers' to transform it into a line...
@@ -217,7 +221,7 @@ output$readm_line_chart <- renderPlotly({
           # Then, set the marker (i.e., dot) size.
           type = 'scatter', mode = 'lines+markers', marker = list(size = 12),
           
-          # Set the line width and line types.
+          #### Set line aesthetics ----
           # Some line types will be repeated, but we will also be using...
           # symbols (see below), so in the end, it will be clear which line...
           # corresponds to which HB.
@@ -235,10 +239,12 @@ output$readm_line_chart <- renderPlotly({
           # characters are visualised per line. This is meant to deal with...
           # boards with long names, like NHS Greater Glasgow & Clyde.
           width = 1000, height = 600, 
+          # Set legend var and chars to show per line
           name = ~str_wrap(treatment_location, 10)) %>%
     
-    # Write the title of the graph.
-    layout(title = paste0("<b>", 
+    layout(
+      #### Dynamic graph title ----
+      title = paste0("<b>", 
                           input$readmissions_measure_type_two,
                           " for psychiatric specialties",
                           "<br>",              
@@ -249,62 +255,85 @@ output$readm_line_chart <- renderPlotly({
                           ", by financial year and location of treatment",
                           "</b>"),
            separators = ".",
-           yaxis = list(exponentformat = "none", 
-                        separatethousands = TRUE,
+      
+      #### Y axis ----
+       yaxis = list(
+         exponentformat = "none", 
+         separatethousands = TRUE,
+         # Fix range of y axis to 0 at lower end and calc upper end to be 10% greater than max number
+         range = c(0, max(readm_line_chart_subset()$value, na.rm = TRUE) * 1.1),
+         # Reactive y axis title based on user selection in measure dropdown
+         title = list(
+           text = input$readmissions_measure_type_two,
+           # Define space between axis labels and axis title
+           standoff = 15
+         ),
+         automargin = TRUE,
+         showline = TRUE, 
+         ticks = "outside"
+       ),
                         
-                        # Fix the range of the y axis.
-                        # Set the lower limit to zero and the upper limit to the...
-                        # largest number visualised plus 10% of this number.
-                        range = c(0, 
-                                  max(readm_line_chart_subset()$value, 
-                                      na.rm = TRUE) * 110 / 100),
-                        
-                        # Create a title for the y axis and make it dynamic.
-                        # Shorten the descriptions of the measures, as they...
-                        # are too long to visualise correctly.
-                        title = paste0(c(
-                          rep("&nbsp;", 20),
-                          if(input$readmissions_measure_type_two == 
-                             "Percentage readmissions within 28 days")
-                          {print(c("% readmissions within 28d"))}
-                          else{print(c("% readmissions within 133d"))},
-                          rep("&nbsp;", 20),
-                          rep("\n&nbsp;", 3)
-                        ),
-                        collapse = ""),
-                        showline = TRUE, ticks = "outside"
-           ),
+           #              # Fix the range of the y axis.
+           #              # Set the lower limit to zero and the upper limit to the...
+           #              # largest number visualised plus 10% of this number.
+           #              range = c(0, 
+           #                        max(readm_line_chart_subset()$value, 
+           #                            na.rm = TRUE) * 110 / 100),
+           #              
+           #              # Create a title for the y axis and make it dynamic.
+           #              # Shorten the descriptions of the measures, as they...
+           #              # are too long to visualise correctly.
+           #              title = paste0(c(
+           #                rep("&nbsp;", 20),
+           #                if(input$readmissions_measure_type_two == 
+           #                   "Percentage readmissions within 28 days")
+           #                {print(c("% readmissions within 28d"))}
+           #                else{print(c("% readmissions within 133d"))},
+           #                rep("&nbsp;", 20),
+           #                rep("\n&nbsp;", 3)
+           #              ),
+           #              collapse = ""),
+           #              showline = TRUE, ticks = "outside"
+           # ),
+      
+      #### X axis ----
+      xaxis = list(
+        # Tick angle prevents fyear text overlapping each other
+        tickangle = -45,
+        title = list(
+          text = "Financial year",
+          standoff = 15
+        ),
+        automargin = TRUE,
+        showline = TRUE, 
+        ticks = "outside"),
+      
+        # # angle of tick labels to prevent overlap
+        # tickangle = -45,
+        # title = list(font = list(size = 13)), paste0(c(rep("&nbsp;", 20),
+        #                                                                "<br>",
+        #                                                                "<br>",
+        #                                                                "Financial year",
+        #                                                                rep("&nbsp;", 20),
+        #                                                                rep("\n&nbsp;", 3)),
+        #                                                              collapse = ""),
+        #                 showline = TRUE, 
+        #                 ticks = "outside"), 
+      
+      # Set the margins of the graph.
+      margin = list(l = 90, r = 60, b = 170, t = 70),
            
-           # Add a title for the x axis, but wrap it in spaces...
-           # so it doesn't cover the tick labels. Also, set the angle...
-           # of the tick labels to 45 degrees, so they don't overlap with...
-           # each other.
-           xaxis = list(tickangle = -45,
-                        title = list(font = list(size = 13)), paste0(c(rep("&nbsp;", 20),
-                                                                       "<br>",
-                                                                       "<br>",
-                                                                       "Financial year",
-                                                                       rep("&nbsp;", 20),
-                                                                       rep("\n&nbsp;", 3)),
-                                                                     collapse = ""),
-                        showline = TRUE, 
-                        ticks = "outside"), 
+      # Set font sizes for the different elements of the graph.
+      font = list(size = 13),
            
-           # Set the margins of the graph.
-           margin = list(l = 90, r = 60, b = 170, t = 70),
-           
-           # Set font sizes for the different elements of the graph.
-           font = list(size = 13),
-           
-           
-           # Add a legend showing the colour, line type and symbol used...
-           # for each location of treatment.
-           # Set the legend border and legend background colour to white.
-           showlegend = TRUE, 
-           legend = list(x = 1, 
-                         y = 1, 
-                         bgcolor = 'rgba(255, 255, 255, 0)', 
-                         bordercolor = 'rgba(255, 255, 255, 0)')) %>%
+      # Add a legend showing the colour, line type and symbol used...
+      # for each location of treatment.
+      showlegend = TRUE, 
+      legend = list(x = 1, 
+                    y = 1, 
+                    # Set the legend border and legend background colour to white
+                    bgcolor = 'rgba(255, 255, 255, 0)', 
+                    bordercolor = 'rgba(255, 255, 255, 0)')) %>%
     
     # Remove any unnecessary buttons from the plotly toolbar.
     config(displayModeBar = TRUE,

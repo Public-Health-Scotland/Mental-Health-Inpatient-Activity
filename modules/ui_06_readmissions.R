@@ -12,9 +12,8 @@ tabPanel(
   
   # Provide a description for the tab.
   p("This section presents percentage readmissions within 28 and 133 
-    days after discharge.", 
-    br()),
-
+    days after discharge."),
+  
   p(tags$b("Please note that the methodology for this analysis has been updated 
   compared to previous releases.")),
   
