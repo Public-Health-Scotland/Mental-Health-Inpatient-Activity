@@ -273,28 +273,6 @@ output$readm_line_chart <- renderPlotly({
          ticks = "outside"
        ),
                         
-           #              # Fix the range of the y axis.
-           #              # Set the lower limit to zero and the upper limit to the...
-           #              # largest number visualised plus 10% of this number.
-           #              range = c(0, 
-           #                        max(readm_line_chart_subset()$value, 
-           #                            na.rm = TRUE) * 110 / 100),
-           #              
-           #              # Create a title for the y axis and make it dynamic.
-           #              # Shorten the descriptions of the measures, as they...
-           #              # are too long to visualise correctly.
-           #              title = paste0(c(
-           #                rep("&nbsp;", 20),
-           #                if(input$readmissions_measure_type_two == 
-           #                   "Percentage readmissions within 28 days")
-           #                {print(c("% readmissions within 28d"))}
-           #                else{print(c("% readmissions within 133d"))},
-           #                rep("&nbsp;", 20),
-           #                rep("\n&nbsp;", 3)
-           #              ),
-           #              collapse = ""),
-           #              showline = TRUE, ticks = "outside"
-           # ),
       
       #### X axis ----
       xaxis = list(
@@ -308,17 +286,6 @@ output$readm_line_chart <- renderPlotly({
         showline = TRUE, 
         ticks = "outside"),
       
-        # # angle of tick labels to prevent overlap
-        # tickangle = -45,
-        # title = list(font = list(size = 13)), paste0(c(rep("&nbsp;", 20),
-        #                                                                "<br>",
-        #                                                                "<br>",
-        #                                                                "Financial year",
-        #                                                                rep("&nbsp;", 20),
-        #                                                                rep("\n&nbsp;", 3)),
-        #                                                              collapse = ""),
-        #                 showline = TRUE, 
-        #                 ticks = "outside"), 
       
       # Set the margins of the graph.
       margin = list(l = 90, r = 60, b = 170, t = 70),
