@@ -6,9 +6,9 @@ output$LD_measure_output <- renderUI({
     "LD_measure_input",
     label = "Select measure",  
     choices = LD_measures,
-    # multiple = TRUE,
+    multiple = TRUE,
     width = '100%',
-    # options = list("max-options" = 3, `selected-text-format` = "count > 1"),
+    options = list("max-options" = 3, `selected-text-format` = "count > 1"),
     selected = "Discharges")
 })
 
@@ -106,73 +106,79 @@ output$LD_plot <- renderPlotly({
             name = ~str_wrap(measure, 26)) %>%
       
       # Write the title of the graph, which must be dynamic.
-      layout(title = 
-               paste0(
-                 "<b>", 
-                 input$LD_measure_input, 
-                 if_else(input$LD_measure_input == "Discharges",
-                         " from ", " in "),
-                 "Learning Disability specialty,", 
-                 "<br>",
-                 first(as.vector(LD_new()$fyear)), 
-                 " - ", 
-                 last(as.vector(LD_new()$fyear)),
-                 # ", by financial year",
-                 "<br>",
-                 "</b>"
-               ),
-             separators = ".",
+      layout(
+        title = list(
+          text = paste0(
+            "Trends in learning disability specialty - G5, ",
+            "<br>",
+            first(as.vector(LD_new()$fyear)), 
+            " - ", 
+            last(as.vector(LD_new()$fyear))
+            )
+        ),
+        automargin = 15,
+          
+          # paste0(
+          #        "<b>", 
+          #        input$LD_measure_input, 
+          #        if_else(input$LD_measure_input == "Discharges",
+          #                " from ", " in "),
+          #        "Learning Disability specialty,", 
+          #        "<br>",
+          #        first(as.vector(LD_new()$fyear)), 
+          #        " - ", 
+          #        last(as.vector(LD_new()$fyear)),
+          #        # ", by financial year",
+          #        "<br>",
+          #        "</b>"
+          #      ),
+        separators = ".",
              
              
-             ## y-axis ----
-             yaxis = list(
-               # Wrap the y axis title in spaces so it doesn't cover the...
-               # tick labels.
-               title = paste0(
-                 c(rep("&nbsp;", 20),
-                                "Number of ",
-                                tolower(input$LD_measure_input),
-                   #              "<br>",
-                   # "<br>",
-                 rep("&nbsp;", 20),
-                 rep("\n&nbsp;", 3))),
-               # list(font = list(size = 13)),
-               exponentformat = "none",
-               separatethousands = TRUE,
-               # y-axis range
-               range = c(0, max(LD_new()$value, na.rm = TRUE) * 110 / 100), 
-               collapse = "",
-               showline = TRUE, 
-               ticks = "outside"
+        #### y-axis ----
+        yaxis = list(
+          # Title
+          title = list(
+            text = "Number",
+            standoff = 15
+            ),
+          # Required to create space between axis tick labels and axis title
+          automargin = TRUE,
+          exponentformat = "none",
+          separatethousands = TRUE,
+          # Fix range of y axis to 0 at lower end and calc upper end to be 10% greater than max number
+          range = c(0, max(LD_new()$value, na.rm = TRUE) * 1.1), 
+          collapse = "",
+          showline = TRUE, 
+          ticks = "outside"
              ),
-             
-
-             ## x-axis ----
-             xaxis = list(tickangle = -45, 
-                          title = paste0(c(rep("&nbsp;", 20),
-                                           "<br>",
-                                           "<br>",
-                                           "Financial year",
-                                           rep("&nbsp;", 20),
-                                           rep("\n&nbsp;", 3)),
-                                         collapse = ""),
-                          showline = TRUE, 
-                          ticks = "outside"),
-             
-             # Set the graph margins.
-             margin = list(l = 90, r = 60, b = 170, t = 90),
-             
-             # Set the font sizes.
-             font = list(size = 13),
-             
-             # Add a legend so that the user knows which colour, line type...
-             # and symbol corresponds to which location of treatment.
-             # Make the legend background and legend border white.              
-             showlegend = TRUE,
-             legend = list(x = 1, 
-                           y = 0.8, 
-                           bgcolor = 'rgba(255, 255, 255, 0)', 
-                           bordercolor = 'rgba(255, 255, 255, 0)')) %>%
+        
+        #### x-axis ----
+        xaxis = list(
+          
+          tickangle = -45, 
+          title = list(
+            text = "Financial year",
+            standoff = 15
+          ),
+          automargin = TRUE,
+          showline = TRUE, 
+          ticks = "outside"),
+        
+        # Set the graph margins.
+        margin = list(l = 90, r = 60, b = 170, t = 90),
+        
+        # Set the font sizes.
+        font = list(size = 13),
+        
+        # Add a legend so that the user knows which colour, line type...
+        # and symbol corresponds to which location of treatment.
+        showlegend = TRUE,
+        legend = list(x = 1, 
+                      y = 0.8,
+                      # Make the legend background and legend border white
+                      bgcolor = 'rgba(255, 255, 255, 0)', 
+                      bordercolor = 'rgba(255, 255, 255, 0)')) %>%     
       
       # Remove any buttons we don't need from the modebar.
       config(displayModeBar = TRUE,
@@ -182,8 +188,6 @@ output$LD_plot <- renderPlotly({
                                            'hoverCompareCartesian', 
                                            'hoverClosestCartesian'), 
              displaylogo = F, editable = F)
-    
-  # }
   
 })
 
@@ -191,7 +195,7 @@ output$LD_plot <- renderPlotly({
 table_LD <- reactive({
   LD_activity %>%
     filter(measure %in% input$LD_measure_input) %>%
-    select(fyear, value)
+    select(fyear, measure, value)
 })
 
 # Create the table that will go under the diagnoses line chart.
@@ -202,11 +206,11 @@ output$LD_table <- renderDataTable({
             rownames = FALSE, 
             options = list(pageLength = 16, autoWidth = TRUE, dom = 'tip'),
             colnames = c("Financial year", 
-                         input$LD_measure))
+                         "Measure",
+                         "Value"))
 })
 
-# We also create a download button that allows users to download the...
-# table in .csv format.
+# Create a download button that allows users to download the table as a csv file
 output$download_LD <- downloadHandler(
   filename = 'MHIA_learning_disability_graph_data.csv',
   content = function(file) {
@@ -215,8 +219,8 @@ output$download_LD <- downloadHandler(
                 #Remove row numbers as the .csv file already has row numbers.
                 row.names = FALSE,
                 col.names = c("Financial year",
-                              "Measure"),
-                              #input$LD_measure),
+                              "Measure",
+                              "Value"),
                 sep = ",")
   }
 )

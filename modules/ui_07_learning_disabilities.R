@@ -12,7 +12,7 @@ tabPanel(
   
   # Provide a description for the tab.
   p("This section allows you to see an overview of changes in the number of 
-    Discharges, Patients and Stays in the Learning Disability specialty since 1997/1998.
+    discharges, patients and ptays in the Learning Disability specialty since 1997/1998.
     This analysis covers patients being treated in the Learning Disability 
     specialty of Pscyhiatric Inpatient facilities only. The data for this 
     analysis are extracted from Scottish Morbidity Record 04 (SMR04) and 
